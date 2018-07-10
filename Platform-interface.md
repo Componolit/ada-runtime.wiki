@@ -8,7 +8,7 @@
 | `__gnat_unhandled_terminate` | `void __gnat_unhandled_terminate()`              | `procedure Unhandled_Terminate`                                                                    |
 | `allocate_secondary_stack`   | `void *allocate_secondary_stack(void *, size_t)` | `function Allocate_Secondary_Stack(Thread : System.Address; Size : Natural) return System.Address` |
 | `get_thread`                 | `void *get_thread()`                             | `function Get_Thread return System.Address`                                                        |
-| `raise_ada_exception`        | `void raise_ada_exception(char *, char*)`        | `procedure Raise_Ada_Exception(Name : String; Msg : String)`                                       |
+| `raise_ada_exception`        | `void raise_ada_exception(exception_t, char *, char*)`        | `procedure Raise_Ada_Exception(T : Exception_Type; Name : String; Msg : String)`                                       |
 
 # Symbol definitions
 
@@ -117,9 +117,10 @@ Returns the ID of the current thread. This ID is used in `allocate_secondary_sta
 
 ### Signature
 
- - C: `void raise_ada_exception(char *, char*)`
- - Ada: `procedure Raise_Ada_Exception(Name : String; Msg : String)`
+ - C: `void raise_ada_exception(exception_t, char *, char*)`
+ - Ada: `procedure Raise_Ada_Exception(T : Exception_Type; Name : String; Msg : String)`
 
+ * T: Type of the exception (enum)
  * Name: Name of the raised exception (or short description)
  * Msg: Exception message
 
